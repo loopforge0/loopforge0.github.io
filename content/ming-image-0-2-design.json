@@ -3,7 +3,10 @@
  "title": "Ming-Image 0.2 Design vs Qwen Image 2.1",
  "short": "Design from JSON prompts, against Qwen 2.1 on a 12 GB card",
  "published": "2026-11-30",
- "video": null,
+ "video": {
+  "id": "76UFtoJCWqY",
+  "title": "Ming-Image 0.2 Design: 35 tests vs Qwen 2.1"
+ },
  "models": [
   "Ming-Image 0.2 Design",
   "Qwen-Image 2.1"
@@ -472,6 +475,7 @@
    "slug": "characters",
    "title": "21 characters from one studio setup",
    "group": "characters",
+   "time": 40,
    "still": {
     "src": "img/ming-image-0-2-design/characters-cosplay-mei.jpg",
     "thumb": "img/ming-image-0-2-design/characters-cosplay-mei-t.jpg",
@@ -954,6 +958,7 @@
    "slug": "cyberpunk-woman",
    "title": "A woman with cybernetic augments",
    "group": "characters",
+   "time": 51,
    "still": {
     "src": "img/ming-image-0-2-design/cyberpunk-woman-ming.jpg",
     "thumb": "img/ming-image-0-2-design/cyberpunk-woman-ming-t.jpg",
@@ -1103,6 +1108,7 @@
    "slug": "female-orc",
    "title": "A female orc",
    "group": "characters",
+   "time": 68,
    "still": {
     "src": "img/ming-image-0-2-design/female-orc-ming.jpg",
     "thumb": "img/ming-image-0-2-design/female-orc-ming-t.jpg",
@@ -1252,6 +1258,7 @@
    "slug": "faun",
    "title": "A faun, no gender given",
    "group": "characters",
+   "time": 80,
    "still": {
     "src": "img/ming-image-0-2-design/faun-ming.jpg",
     "thumb": "img/ming-image-0-2-design/faun-ming-t.jpg",
@@ -1401,6 +1408,7 @@
    "slug": "alpine-lake",
    "title": "An alpine lake at dawn",
    "group": "landscapes",
+   "time": 98,
    "still": {
     "src": "img/ming-image-0-2-design/alpine-lake-ming.jpg",
     "thumb": "img/ming-image-0-2-design/alpine-lake-ming-t.jpg",
@@ -1549,6 +1557,7 @@
    "slug": "desert-storm",
    "title": "A desert storm, lightning on the right",
    "group": "landscapes",
+   "time": 106,
    "still": {
     "src": "img/ming-image-0-2-design/desert-storm-ming.jpg",
     "thumb": "img/ming-image-0-2-design/desert-storm-ming-t.jpg",
@@ -1697,6 +1706,7 @@
    "slug": "aerial-coastline",
    "title": "An aerial coastline with two boats",
    "group": "landscapes",
+   "time": 116,
    "still": {
     "src": "img/ming-image-0-2-design/aerial-coastline-ming.jpg",
     "thumb": "img/ming-image-0-2-design/aerial-coastline-ming-t.jpg",
@@ -1845,6 +1855,7 @@
    "slug": "watercolour-terraces",
    "title": "Rice terraces in watercolour",
    "group": "landscapes",
+   "time": 125,
    "still": {
     "src": "img/ming-image-0-2-design/watercolour-terraces-ming.jpg",
     "thumb": "img/ming-image-0-2-design/watercolour-terraces-ming-t.jpg",
@@ -1994,6 +2005,7 @@
    "slug": "objects-in-order",
    "title": "Objects on a table, in order",
    "group": "landscapes",
+   "time": 133,
    "still": {
     "src": "img/ming-image-0-2-design/objects-in-order-ming.jpg",
     "thumb": "img/ming-image-0-2-design/objects-in-order-ming-t.jpg",
@@ -2143,6 +2155,7 @@
    "slug": "four-people",
    "title": "Four people, four actions",
    "group": "landscapes",
+   "time": 141,
    "still": {
     "src": "img/ming-image-0-2-design/four-people-ming.jpg",
     "thumb": "img/ming-image-0-2-design/four-people-ming-t.jpg",
@@ -2292,6 +2305,7 @@
    "slug": "night-market",
    "title": "A night market in the rain",
    "group": "landscapes",
+   "time": 150,
    "still": {
     "src": "img/ming-image-0-2-design/night-market-ming.jpg",
     "thumb": "img/ming-image-0-2-design/night-market-ming-t.jpg",
@@ -2440,6 +2454,7 @@
    "slug": "interior",
    "title": "A living room interior",
    "group": "landscapes",
+   "time": 153,
    "still": {
     "src": "img/ming-image-0-2-design/interior-ming.jpg",
     "thumb": "img/ming-image-0-2-design/interior-ming-t.jpg",
@@ -2588,6 +2603,7 @@
    "slug": "cabin-four-seasons",
    "title": "One cabin, four seasons",
    "group": "landscapes",
+   "time": 157,
    "still": {
     "src": "img/ming-image-0-2-design/cabin-four-seasons-ming.jpg",
     "thumb": "img/ming-image-0-2-design/cabin-four-seasons-ming-t.jpg",
@@ -2737,6 +2753,7 @@
    "slug": "transparent-sticker",
    "title": "A cartoon sticker with a transparent background",
    "group": "transparent",
+   "time": 165,
    "still": {
     "src": "img/ming-image-0-2-design/transparent-sticker-ming.jpg",
     "thumb": "img/ming-image-0-2-design/transparent-sticker-ming-t.jpg",
@@ -2886,6 +2903,7 @@
    "slug": "transparent-mug",
    "title": "A mug with a transparent background",
    "group": "transparent",
+   "time": 165,
    "still": {
     "src": "img/ming-image-0-2-design/transparent-mug-ming.jpg",
     "thumb": "img/ming-image-0-2-design/transparent-mug-ming-t.jpg",
@@ -3035,6 +3053,7 @@
    "slug": "outfit-change",
    "title": "Same orc, new outfit",
    "group": "edits",
+   "time": 182,
    "still": {
     "src": "img/ming-image-0-2-design/outfit-change-ming.jpg",
     "thumb": "img/ming-image-0-2-design/outfit-change-ming-t.jpg",
@@ -3204,6 +3223,7 @@
    "slug": "background-change",
    "title": "Same person, new background",
    "group": "edits",
+   "time": 190,
    "still": {
     "src": "img/ming-image-0-2-design/background-change-ming.jpg",
     "thumb": "img/ming-image-0-2-design/background-change-ming-t.jpg",
@@ -3373,6 +3393,7 @@
    "slug": "two-characters",
    "title": "Two characters in one shot",
    "group": "edits",
+   "time": 200,
    "still": {
     "src": "img/ming-image-0-2-design/two-characters-ming.jpg",
     "thumb": "img/ming-image-0-2-design/two-characters-ming-t.jpg",
@@ -3581,6 +3602,7 @@
    "slug": "six-characters",
    "title": "Six characters in one group photo",
    "group": "edits",
+   "time": 224,
    "still": {
     "src": "img/ming-image-0-2-design/six-characters-ming.jpg",
     "thumb": "img/ming-image-0-2-design/six-characters-ming-t.jpg",
@@ -3783,6 +3805,7 @@
    "slug": "text-change",
    "title": "New text, button and logo on a landing page",
    "group": "edits",
+   "time": 250,
    "still": {
     "src": "img/ming-image-0-2-design/text-change-ming.jpg",
     "thumb": "img/ming-image-0-2-design/text-change-ming-t.jpg",
@@ -3952,6 +3975,7 @@
    "slug": "cut-out",
    "title": "Removing the background",
    "group": "edits",
+   "time": 255,
    "still": {
     "src": "img/ming-image-0-2-design/cut-out-ming.jpg",
     "thumb": "img/ming-image-0-2-design/cut-out-ming-t.jpg",
@@ -4126,6 +4150,7 @@
    "slug": "cut-out-two-people",
    "title": "Removing the background behind two people",
    "group": "edits",
+   "time": 267,
    "still": {
     "src": "img/ming-image-0-2-design/cut-out-two-people-ming.jpg",
     "thumb": "img/ming-image-0-2-design/cut-out-two-people-ming-t.jpg",
@@ -4300,6 +4325,7 @@
    "slug": "interior-from-above",
    "title": "The same room from above",
    "group": "edits",
+   "time": 293,
    "still": {
     "src": "img/ming-image-0-2-design/interior-from-above-ming.jpg",
     "thumb": "img/ming-image-0-2-design/interior-from-above-ming-t.jpg",
@@ -4470,6 +4496,7 @@
    "slug": "game-art-to-photo",
    "title": "Game art to photo",
    "group": "style",
+   "time": 316,
    "still": {
     "src": "img/ming-image-0-2-design/game-art-to-photo-ming.jpg",
     "thumb": "img/ming-image-0-2-design/game-art-to-photo-ming-t.jpg",
@@ -4639,6 +4666,7 @@
    "slug": "photo-to-anime",
    "title": "Photo to anime",
    "group": "style",
+   "time": 326,
    "still": {
     "src": "img/ming-image-0-2-design/photo-to-anime-ming.jpg",
     "thumb": "img/ming-image-0-2-design/photo-to-anime-ming-t.jpg",
@@ -4808,6 +4836,7 @@
    "slug": "flat-2d-to-photo",
    "title": "Flat 2D illustration to photo",
    "group": "style",
+   "time": 334,
    "still": {
     "src": "img/ming-image-0-2-design/flat-2d-to-photo-ming.jpg",
     "thumb": "img/ming-image-0-2-design/flat-2d-to-photo-ming-t.jpg",
@@ -4977,6 +5006,7 @@
    "slug": "comic-to-photo",
    "title": "Comic to photo",
    "group": "style",
+   "time": 351,
    "still": {
     "src": "img/ming-image-0-2-design/comic-to-photo-ming.jpg",
     "thumb": "img/ming-image-0-2-design/comic-to-photo-ming-t.jpg",
@@ -5146,6 +5176,7 @@
    "slug": "anime-to-photo",
    "title": "Anime to photo",
    "group": "style",
+   "time": 358,
    "still": {
     "src": "img/ming-image-0-2-design/anime-to-photo-ming.jpg",
     "thumb": "img/ming-image-0-2-design/anime-to-photo-ming-t.jpg",
@@ -5315,6 +5346,7 @@
    "slug": "ecommerce-hero",
    "title": "A product hero banner",
    "group": "design",
+   "time": 397,
    "still": {
     "src": "img/ming-image-0-2-design/ecommerce-hero-ming.jpg",
     "thumb": "img/ming-image-0-2-design/ecommerce-hero-ming-t.jpg",
@@ -5469,6 +5501,7 @@
    "slug": "chinese-and-english",
    "title": "A skincare ad in Chinese and English",
    "group": "design",
+   "time": 409,
    "still": {
     "src": "img/ming-image-0-2-design/chinese-and-english-ming.jpg",
     "thumb": "img/ming-image-0-2-design/chinese-and-english-ming-t.jpg",
@@ -5623,6 +5656,7 @@
    "slug": "landing-page",
    "title": "A landing page",
    "group": "design",
+   "time": 427,
    "still": {
     "src": "img/ming-image-0-2-design/landing-page-ming.jpg",
     "thumb": "img/ming-image-0-2-design/landing-page-ming-t.jpg",
@@ -5777,6 +5811,7 @@
    "slug": "web-page",
    "title": "A multi-section web page",
    "group": "design",
+   "time": 439,
    "still": {
     "src": "img/ming-image-0-2-design/web-page-ming.jpg",
     "thumb": "img/ming-image-0-2-design/web-page-ming-t.jpg",
@@ -5932,6 +5967,7 @@
    "slug": "app-screens",
    "title": "Three app screens",
    "group": "design",
+   "time": 453,
    "still": {
     "src": "img/ming-image-0-2-design/app-screens-ming.jpg",
     "thumb": "img/ming-image-0-2-design/app-screens-ming-t.jpg",
@@ -6086,6 +6122,7 @@
    "slug": "dashboard",
    "title": "A dashboard with charts and a table",
    "group": "design",
+   "time": 465,
    "still": {
     "src": "img/ming-image-0-2-design/dashboard-ming.jpg",
     "thumb": "img/ming-image-0-2-design/dashboard-ming-t.jpg",
@@ -6240,6 +6277,7 @@
    "slug": "infographic",
    "title": "A step-by-step infographic",
    "group": "design",
+   "time": 479,
    "still": {
     "src": "img/ming-image-0-2-design/infographic-ming.jpg",
     "thumb": "img/ming-image-0-2-design/infographic-ming-t.jpg",
@@ -6393,6 +6431,7 @@
    "slug": "scattered-layout",
    "title": "A scattered app layout",
    "group": "design",
+   "time": 493,
    "still": {
     "src": "img/ming-image-0-2-design/scattered-layout-ming.jpg",
     "thumb": "img/ming-image-0-2-design/scattered-layout-ming-t.jpg",
