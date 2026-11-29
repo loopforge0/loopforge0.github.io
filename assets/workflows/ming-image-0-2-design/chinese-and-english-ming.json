@@ -1,0 +1,149 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "ming_image_0.2_design_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "attn": {
+  "class_type": "ModelAttentionBackend",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "attention": "comfy kitchen attention"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ming_image_vae_bf16.safetensors"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "{\n  \"canvas_settings\": {\n    \"aspect_ratio\": \"2:3, 1152 × 1728 px\",\n    \"ambient_lighting\": \"Soft morning light from the upper right, fresh and clean.\",\n    \"image_style\": \"Premium vertical e-commerce main image, photoreal product photography, clean modern Chinese typography. All text rendered exactly as written.\"\n  },\n  \"layers\": [\n    {\n      \"description\": \"Photograph: a wet light-grey stone surface with water droplets and a single fresh green leaf, soft out-of-focus light background. No text.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.500, w: 1.000, h: 1.000\",\n      \"hierarchy_and_relation\": \"Base layer.\",\n      \"color_specs\": [\n        \"#D9DCDC\",\n        \"#A9B1B0\",\n        \"#5E8F4E\"\n      ]\n    },\n    {\n      \"description\": \"Large bold title in Chinese \\\"焕亮精华\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.100, w: 0.700, h: 0.090\",\n      \"hierarchy_and_relation\": \"Top centre.\",\n      \"color_specs\": [\n        \"#1F2A2E\"\n      ]\n    },\n    {\n      \"description\": \"Subtitle in Chinese \\\"7天，看见光泽\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.180, w: 0.550, h: 0.050\",\n      \"hierarchy_and_relation\": \"Directly below the title.\",\n      \"color_specs\": [\n        \"#4A5A60\"\n      ]\n    },\n    {\n      \"description\": \"A clear glass serum bottle with a pale gold liquid and a white dropper cap, standing on the wet stone, droplets on the glass. No text on the bottle.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.500, w: 0.400, h: 0.460\",\n      \"hierarchy_and_relation\": \"Product, centre of the canvas.\",\n      \"color_specs\": [\n        \"#E8D9A8\",\n        \"#FFFFFF\"\n      ]\n    },\n    {\n      \"description\": \"Three white rounded tags in a row with dark text: \\\"烟酰胺 5%\\\", \\\"无香精\\\", \\\"敏感肌可用\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.800, w: 0.840, h: 0.060\",\n      \"hierarchy_and_relation\": \"Below the product.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#1F2A2E\"\n      ]\n    },\n    {\n      \"description\": \"Price \\\"¥298\\\" in bold.\",\n      \"coordinates\": \"cx: 0.840, cy: 0.890, w: 0.180, h: 0.060\",\n      \"hierarchy_and_relation\": \"Bottom right.\",\n      \"color_specs\": [\n        \"#1F2A2E\"\n      ]\n    },\n    {\n      \"description\": \"Small English caption \\\"Glow Serum 30 ml\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.955, w: 0.400, h: 0.030\",\n      \"hierarchy_and_relation\": \"Bottom centre, smallest text.\",\n      \"color_specs\": [\n        \"#4A5A60\"\n      ]\n    }\n  ]\n}"
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1152,
+   "height": 1728,
+   "batch_size": 1
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingFlux",
+  "inputs": {
+   "model": [
+    "attn",
+    0
+   ],
+   "max_shift": 1.15,
+   "base_shift": 0.5,
+   "width": 1152,
+   "height": 1728
+  }
+ },
+ "guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "conditioning": [
+    "enc",
+    0
+   ]
+  }
+ },
+ "sched": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 12,
+   "denoise": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1001
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "sched",
+    0
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/chinese-and-english-ming"
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "ming_image_0.2_design_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "attn": {
+  "class_type": "ModelAttentionBackend",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "attention": "comfy kitchen attention"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ming_image_vae_bf16.safetensors"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "Photograph of an alpine lake at dawn. Three jagged snow-capped peaks behind the lake catch pink first light, mirrored in the perfectly still water. Low mist drifts across the far shore and a dark pine forest lines both sides. In the lower left foreground a single red canoe rests on smooth grey pebbles at the water's edge. Clear sky fading from pale orange to blue. Wide-angle lens, deep focus, natural colours, crisp detail."
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1728,
+   "height": 1152,
+   "batch_size": 1
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingFlux",
+  "inputs": {
+   "model": [
+    "attn",
+    0
+   ],
+   "max_shift": 1.15,
+   "base_shift": 0.5,
+   "width": 1728,
+   "height": 1152
+  }
+ },
+ "guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "conditioning": [
+    "enc",
+    0
+   ]
+  }
+ },
+ "sched": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 12,
+   "denoise": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1001
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "sched",
+    0
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/alpine-lake-ming"
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "ming_image_0.2_design_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "attn": {
+  "class_type": "ModelAttentionBackend",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "attention": "comfy kitchen attention"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ming_image_vae_bf16.safetensors"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "{\n  \"canvas_settings\": {\n    \"aspect_ratio\": \"3:2, 1536 × 1024 px\",\n    \"ambient_lighting\": \"Soft studio light, gentle phone shadows.\",\n    \"image_style\": \"Clean mobile app UI mockup, three iPhone screens, flat design, teal #0F766E and leaf-green #22C55E accents, rounded sans-serif.\"\n  },\n  \"layers\": [\n    {\n      \"description\": \"Soft off-white canvas. No text.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.500, w: 1.000, h: 1.000\",\n      \"hierarchy_and_relation\": \"Base layer.\",\n      \"color_specs\": [\n        \"#F5F5F0\"\n      ]\n    },\n    {\n      \"description\": \"Phone screen 1. Status bar shows only \\\"9:41\\\" at top left with signal and battery icons; bottom tab bar with icons labeled \\\"Home\\\", \\\"Plants\\\", \\\"Profile\\\". Header \\\"Today\\\"; greeting \\\"Good morning, Sam\\\"; a card titled \\\"Water 3 plants\\\" with line \\\"Due today\\\" and a teal button \\\"Start\\\"; a list of three rows with round plant photos and droplet icons: \\\"Monstera\\\" with subline \\\"Every 7 days\\\", \\\"Fiddle Leaf\\\" with \\\"Every 10 days\\\", \\\"Pothos\\\" with \\\"Every 5 days\\\".\",\n      \"coordinates\": \"cx: 0.180, cy: 0.500, w: 0.280, h: 0.900\",\n      \"hierarchy_and_relation\": \"Left phone of three, equal size and spacing.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#0F766E\",\n        \"#22C55E\",\n        \"#111827\"\n      ]\n    },\n    {\n      \"description\": \"Phone screen 2. Status bar shows only \\\"9:41\\\" at top left with signal and battery icons; bottom tab bar with icons labeled \\\"Home\\\", \\\"Plants\\\", \\\"Profile\\\". Header \\\"Monstera\\\"; a large monstera photo; three stats label above value: \\\"Light\\\" / \\\"Bright\\\", \\\"Water\\\" / \\\"7 days\\\", \\\"Humidity\\\" / \\\"60%\\\"; a green progress ring with \\\"82%\\\" in the center and \\\"healthy\\\" below it inside the ring.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.500, w: 0.280, h: 0.900\",\n      \"hierarchy_and_relation\": \"Middle phone.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#0F766E\",\n        \"#22C55E\",\n        \"#111827\"\n      ]\n    },\n    {\n      \"description\": \"Phone screen 3. Status bar shows only \\\"9:41\\\" at top left with signal and battery icons; bottom tab bar with icons labeled \\\"Home\\\", \\\"Plants\\\", \\\"Profile\\\". Header \\\"Settings\\\"; three rows with toggles: \\\"Reminders\\\" on, \\\"Dark mode\\\" off, \\\"Weekly report\\\" on. Nothing else.\",\n      \"coordinates\": \"cx: 0.820, cy: 0.500, w: 0.280, h: 0.900\",\n      \"hierarchy_and_relation\": \"Right phone.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#0F766E\",\n        \"#22C55E\",\n        \"#111827\"\n      ]\n    }\n  ]\n}"
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1728,
+   "height": 1152,
+   "batch_size": 1
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingFlux",
+  "inputs": {
+   "model": [
+    "attn",
+    0
+   ],
+   "max_shift": 1.15,
+   "base_shift": 0.5,
+   "width": 1728,
+   "height": 1152
+  }
+ },
+ "guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "conditioning": [
+    "enc",
+    0
+   ]
+  }
+ },
+ "sched": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 12,
+   "denoise": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1001
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "sched",
+    0
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/app-screens-ming"
+  }
+ }
+}

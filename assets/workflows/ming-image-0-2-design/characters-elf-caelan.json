@@ -1,0 +1,149 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "ming_image_0.2_design_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "attn": {
+  "class_type": "ModelAttentionBackend",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "attention": "comfy kitchen attention"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ming_image_vae_bf16.safetensors"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "A strikingly handsome male elf of an inhuman forest race: a long narrow face with sharply angular cheekbones, very large slanted eyes of solid luminous amber with vertical slit pupils, smooth pale bark-brown skin with faint, natural wood-grain patterns across the forehead and cheekbones, long tapered ears that sweep back past the crown of his head, and long straight jet-black hair with a few tiny living leaves growing from it near the temples. Calm, faintly amused look. He wears a high-collared midnight-blue tunic with fine silver vine embroidery and a dark leather baldric across his chest.\n\nPhotoreal fantasy creature portrait, the non-human anatomy is real living tissue, seamless and organic: NOT a human in makeup, NOT cosplay, NOT prosthetics, NOT a costume. High-end film creature design and concept photography. Character reference sheet plate: the subject stands centered and faces the viewer straight on, framed from the top of the head to just below the waist, arms relaxed at the sides. Plain light-grey seamless background, no props, no text. Soft, even front lighting. Natural skin and surface detail, sharp focus on the eyes, 85mm lens at eye level, high detail."
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1152,
+   "height": 1536,
+   "batch_size": 1
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingFlux",
+  "inputs": {
+   "model": [
+    "attn",
+    0
+   ],
+   "max_shift": 1.15,
+   "base_shift": 0.5,
+   "width": 1152,
+   "height": 1536
+  }
+ },
+ "guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "conditioning": [
+    "enc",
+    0
+   ]
+  }
+ },
+ "sched": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 12,
+   "denoise": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1001
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "sched",
+    0
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/characters-elf-caelan"
+  }
+ }
+}

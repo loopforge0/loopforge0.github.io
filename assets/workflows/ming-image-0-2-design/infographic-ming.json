@@ -1,0 +1,149 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "ming_image_0.2_design_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "attn": {
+  "class_type": "ModelAttentionBackend",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "attention": "comfy kitchen attention"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ming_image_vae_bf16.safetensors"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "{\n  \"canvas_settings\": {\n    \"aspect_ratio\": \"2:3, 1024 × 1536 px\",\n    \"ambient_lighting\": \"Flat print-style lighting.\",\n    \"image_style\": \"Clean flat vector infographic, warm cream background, coffee-brown #4A2C1D and terracotta #C8643B accents, rounded bold sans-serif.\"\n  },\n  \"layers\": [\n    {\n      \"description\": \"Warm cream background filling the canvas. No text.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.500, w: 1.000, h: 1.000\",\n      \"hierarchy_and_relation\": \"Base layer.\",\n      \"color_specs\": [\n        \"#FBF3E6\"\n      ]\n    },\n    {\n      \"description\": \"Title in two centered lines, bold coffee-brown: \\\"How Pour-Over\\\" above \\\"Coffee Works\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.080, w: 0.800, h: 0.110\",\n      \"hierarchy_and_relation\": \"Top of the canvas.\",\n      \"color_specs\": [\n        \"#4A2C1D\"\n      ]\n    },\n    {\n      \"description\": \"Step row 1: a terracotta circle with the numeral 1 in white, a small flat burr coffee grinder icon without text, and one line of text \\\"1. Grind 20 g medium-fine\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.220, w: 0.800, h: 0.085\",\n      \"hierarchy_and_relation\": \"Step 1 of 5, stacked in order below the title.\",\n      \"color_specs\": [\n        \"#C8643B\",\n        \"#4A2C1D\"\n      ]\n    },\n    {\n      \"description\": \"Step row 2: a terracotta circle with the numeral 2 in white, a small flat icon of a paper filter in a pour-over dripper with water pouring over it without text, and one line of text \\\"2. Rinse the filter\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.320, w: 0.800, h: 0.085\",\n      \"hierarchy_and_relation\": \"Step 2 of 5, stacked in order below the previous step.\",\n      \"color_specs\": [\n        \"#C8643B\",\n        \"#4A2C1D\"\n      ]\n    },\n    {\n      \"description\": \"Step row 3: a terracotta circle with the numeral 3 in white, a small flat icon of a kettle pouring a little water over coffee grounds without text, and one line of text \\\"3. Bloom with 40 g water for 30 s\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.420, w: 0.800, h: 0.085\",\n      \"hierarchy_and_relation\": \"Step 3 of 5, stacked in order below the previous step.\",\n      \"color_specs\": [\n        \"#C8643B\",\n        \"#4A2C1D\"\n      ]\n    },\n    {\n      \"description\": \"Step row 4: a terracotta circle with the numeral 4 in white, a small flat icon of a gooseneck kettle pouring a thin stream without text, and one line of text \\\"4. Pour slowly to 320 g\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.520, w: 0.800, h: 0.085\",\n      \"hierarchy_and_relation\": \"Step 4 of 5, stacked in order below the previous step.\",\n      \"color_specs\": [\n        \"#C8643B\",\n        \"#4A2C1D\"\n      ]\n    },\n    {\n      \"description\": \"Step row 5: a terracotta circle with the numeral 5 in white, a small flat stopwatch icon without text, and one line of text \\\"5. Total time 3:00\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.620, w: 0.800, h: 0.085\",\n      \"hierarchy_and_relation\": \"Step 5 of 5, stacked in order below the previous step.\",\n      \"color_specs\": [\n        \"#C8643B\",\n        \"#4A2C1D\"\n      ]\n    },\n    {\n      \"description\": \"Bar chart titled \\\"Extraction by time\\\": three brown and terracotta bars rising left to right, labels under the bars \\\"1:00\\\", \\\"2:00\\\", \\\"3:00\\\". No y-axis and no numbers on the bars.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.800, w: 0.600, h: 0.140\",\n      \"hierarchy_and_relation\": \"Below the five steps.\",\n      \"color_specs\": [\n        \"#4A2C1D\",\n        \"#C8643B\"\n      ]\n    },\n    {\n      \"description\": \"Terracotta footer band across the bottom with centered white text \\\"Ratio 1:16\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.955, w: 1.000, h: 0.070\",\n      \"hierarchy_and_relation\": \"Bottom edge, above the background.\",\n      \"color_specs\": [\n        \"#C8643B\",\n        \"#FFFFFF\"\n      ]\n    }\n  ]\n}"
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1152,
+   "height": 1728,
+   "batch_size": 1
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingFlux",
+  "inputs": {
+   "model": [
+    "attn",
+    0
+   ],
+   "max_shift": 1.15,
+   "base_shift": 0.5,
+   "width": 1152,
+   "height": 1728
+  }
+ },
+ "guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "conditioning": [
+    "enc",
+    0
+   ]
+  }
+ },
+ "sched": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 12,
+   "denoise": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1001
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "sched",
+    0
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/infographic-ming"
+  }
+ }
+}

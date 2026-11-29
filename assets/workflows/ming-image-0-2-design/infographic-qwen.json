@@ -1,0 +1,104 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "cache": {
+  "class_type": "QwenImage21Cache",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "device": "auto",
+   "dtype": "default"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+  }
+ },
+ "encode": {
+  "class_type": "TextEncodeQwenImage21",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "prompt": "A clean vertical infographic, 2:3 portrait, warm cream background, coffee-brown and terracotta accents, flat vector icons. Title at the top in two lines: 'How Pour-Over' / 'Coffee Works'. Below it, five steps stacked top to bottom in this exact order, each a row with a numbered terracotta circle, a small icon and one line of text. Step 1 icon: small flat burr coffee grinder icon; Step 1 text: '1. Grind 20 g medium-fine'. Step 2 icon: small flat icon of a paper filter in a pour-over dripper with water pouring over it; Step 2 text: '2. Rinse the filter'. Step 3 icon: small flat icon of a kettle pouring a little water over coffee grounds; Step 3 text: '3. Bloom with 40 g water for 30 s'. Step 4 icon: small flat icon of a gooseneck kettle pouring a thin stream; Step 4 text: '4. Pour slowly to 320 g'. Step 5 icon: small flat stopwatch icon; Step 5 text: '5. Total time 3:00'. The number appears only inside the circle text as written; icons contain no text. Below the steps: a small bar chart titled 'Extraction by time' with three bars rising left to right, labeled under each bar '1:00', '2:00', '3:00'. No y-axis, no numbers on the bars. Footer band at the bottom with the text 'Ratio 1:16'. Render all text exactly as written. Do not invent any additional text, numbers, logos or labels anywhere.",
+   "negative_prompt": "",
+   "resolution": 1024
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1152,
+   "height": 1728,
+   "batch_size": 1
+  }
+ },
+ "sample": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "cache",
+    0
+   ],
+   "seed": 1001,
+   "steps": 25,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "encode",
+    0
+   ],
+   "negative": [
+    "encode",
+    1
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ],
+   "denoise": 1.0
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/infographic-qwen"
+  }
+ }
+}

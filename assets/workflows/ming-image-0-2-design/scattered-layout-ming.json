@@ -1,0 +1,149 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "ming_image_0.2_design_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "attn": {
+  "class_type": "ModelAttentionBackend",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "attention": "comfy kitchen attention"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ming_image_vae_bf16.safetensors"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "{\n  \"canvas_settings\": {\n    \"aspect_ratio\": \"3:2, 1536 × 1024 px\",\n    \"ambient_lighting\": \"Flat screen UI, soft card shadows.\",\n    \"image_style\": \"Plant-care app on a tablet-sized screen, flat vector, rounded white cards, clean sans-serif, teal #14B8A6 and leaf-green #4CAF50 accents. Free-form scattered card layout: cards do not align in rows or columns and the gaps between them are uneven.\"\n  },\n  \"layers\": [\n    {\n      \"description\": \"Soft warm off-white app background filling the canvas. No text.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.500, w: 1.000, h: 1.000\",\n      \"hierarchy_and_relation\": \"Base layer behind everything.\",\n      \"color_specs\": [\n        \"#F4F1EA\"\n      ]\n    },\n    {\n      \"description\": \"Small rounded pill with a leaf icon and the wordmark \\\"Sprout\\\".\",\n      \"coordinates\": \"cx: 0.135, cy: 0.100, w: 0.170, h: 0.080\",\n      \"hierarchy_and_relation\": \"Free-floating card with a soft shadow. Placed exactly at these coordinates; it does not line up with any other card.\",\n      \"color_specs\": [\n        \"#14B8A6\",\n        \"#FFFFFF\"\n      ]\n    },\n    {\n      \"description\": \"Wide short greeting card: large dark text \\\"Good morning, Sam\\\" and below it smaller grey text \\\"3 plants need you today\\\".\",\n      \"coordinates\": \"cx: 0.510, cy: 0.110, w: 0.400, h: 0.160\",\n      \"hierarchy_and_relation\": \"Free-floating card with a soft shadow. Placed exactly at these coordinates; it does not line up with any other card.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#1F2937\",\n        \"#6B7280\"\n      ]\n    },\n    {\n      \"description\": \"Tall narrow card: a droplet icon, the title \\\"Water 3 plants\\\", grey line \\\"Due today\\\", and a teal button \\\"Start\\\" at the bottom.\",\n      \"coordinates\": \"cx: 0.875, cy: 0.270, w: 0.190, h: 0.320\",\n      \"hierarchy_and_relation\": \"Free-floating card with a soft shadow. Placed exactly at these coordinates; it does not line up with any other card.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#1F2937\",\n        \"#14B8A6\"\n      ]\n    },\n    {\n      \"description\": \"Large plant card: a photo of a Monstera in a pot filling the top two thirds, below it the title \\\"Monstera\\\" and grey line \\\"Every 7 days\\\".\",\n      \"coordinates\": \"cx: 0.240, cy: 0.450, w: 0.320, h: 0.420\",\n      \"hierarchy_and_relation\": \"Free-floating card with a soft shadow. Placed exactly at these coordinates; it does not line up with any other card.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#1F2937\",\n        \"#4CAF50\"\n      ]\n    },\n    {\n      \"description\": \"Card with a large green progress ring, \\\"82%\\\" in its center and the word \\\"healthy\\\" under the number.\",\n      \"coordinates\": \"cx: 0.575, cy: 0.455, w: 0.230, h: 0.330\",\n      \"hierarchy_and_relation\": \"Free-floating card with a soft shadow. Placed exactly at these coordinates; it does not line up with any other card.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#4CAF50\",\n        \"#1F2937\"\n      ]\n    },\n    {\n      \"description\": \"List card with two rows, each with a small round plant photo: \\\"Fiddle Leaf\\\" with grey \\\"Every 10 days\\\", and \\\"Pothos\\\" with grey \\\"Every 5 days\\\".\",\n      \"coordinates\": \"cx: 0.180, cy: 0.840, w: 0.300, h: 0.240\",\n      \"hierarchy_and_relation\": \"Free-floating card with a soft shadow. Placed exactly at these coordinates; it does not line up with any other card.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#1F2937\",\n        \"#6B7280\"\n      ]\n    },\n    {\n      \"description\": \"Settings card with two rows and teal toggles: \\\"Reminders\\\" (on) and \\\"Weekly report\\\" (on).\",\n      \"coordinates\": \"cx: 0.535, cy: 0.815, w: 0.250, h: 0.230\",\n      \"hierarchy_and_relation\": \"Free-floating card with a soft shadow. Placed exactly at these coordinates; it does not line up with any other card.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#1F2937\",\n        \"#14B8A6\"\n      ]\n    },\n    {\n      \"description\": \"Small chip card with a cloud icon and the text \\\"Humidity 60%\\\".\",\n      \"coordinates\": \"cx: 0.845, cy: 0.600, w: 0.210, h: 0.160\",\n      \"hierarchy_and_relation\": \"Free-floating card with a soft shadow. Placed exactly at these coordinates; it does not line up with any other card.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#1F2937\",\n        \"#14B8A6\"\n      ]\n    },\n    {\n      \"description\": \"Navigation card with three stacked rows, each an icon and a label: \\\"Home\\\" (teal highlight), \\\"Plants\\\", \\\"Profile\\\".\",\n      \"coordinates\": \"cx: 0.850, cy: 0.865, w: 0.260, h: 0.210\",\n      \"hierarchy_and_relation\": \"Free-floating card with a soft shadow. Placed exactly at these coordinates; it does not line up with any other card.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#14B8A6\",\n        \"#1F2937\"\n      ]\n    }\n  ]\n}"
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1728,
+   "height": 1152,
+   "batch_size": 1
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingFlux",
+  "inputs": {
+   "model": [
+    "attn",
+    0
+   ],
+   "max_shift": 1.15,
+   "base_shift": 0.5,
+   "width": 1728,
+   "height": 1152
+  }
+ },
+ "guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "conditioning": [
+    "enc",
+    0
+   ]
+  }
+ },
+ "sched": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 12,
+   "denoise": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1001
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "sched",
+    0
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/scattered-layout-ming"
+  }
+ }
+}

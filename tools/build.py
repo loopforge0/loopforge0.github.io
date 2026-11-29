@@ -567,12 +567,22 @@ def build_home(cols, site, apps=()):
     # else is reached through "All projects", so a project that is neither latest nor featured is
     # meant to be absent here. An "app:<slug>" entry features an app from apps.json.
     apps_by_slug = {a["slug"]: a for a in apps}
-    unknown = [s for s in site["featured"] if (s[4:] not in apps_by_slug if s.startswith("app:") else s not in by_slug)]
+    # A standalone page (EXTRA_PAGES) can be featured by its content slug, e.g. "gta6-style".
+    extra_by_slug = {x["content"]: next(i for i in timeline(cols) if i["url"] == x["url"]) for x in EXTRA_PAGES}
+    unknown = [s for s in site["featured"] if (s[4:] not in apps_by_slug if s.startswith("app:")
+                                                else s not in by_slug and s not in extra_by_slug)]
     if unknown:
         print(f"  ! featured in site.json but not found: {', '.join(unknown)}")
-    featured = [featured_app_card(apps_by_slug[s[4:]]) if s.startswith("app:") else project_card(by_slug[s])
-                for s in site["featured"]
-                if s not in unknown and (s.startswith("app:") or project_url(by_slug[s]) != latest["url"])]
+
+    def feature(s):
+        if s.startswith("app:"):
+            return featured_app_card(apps_by_slug[s[4:]])
+        return card(extra_by_slug[s]) if s in extra_by_slug else project_card(by_slug[s])
+
+    def url_of(s):
+        return extra_by_slug[s]["url"] if s in extra_by_slug else project_url(by_slug[s])
+    featured = [feature(s) for s in site["featured"]
+                if s not in unknown and (s.startswith("app:") or url_of(s) != latest["url"])]
     total = sum(len(c["prompts"]) for c in cols)
     b = site["banner"]
     repos = "".join(f'<a href="{GITHUB}/{name}"><b>{e(name)}</b><span>{e(desc)}</span></a>' for name, desc in REPOS)

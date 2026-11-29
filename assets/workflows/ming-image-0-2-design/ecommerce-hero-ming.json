@@ -1,0 +1,149 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "ming_image_0.2_design_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "attn": {
+  "class_type": "ModelAttentionBackend",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "attention": "comfy kitchen attention"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ming_image_vae_bf16.safetensors"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "{\n  \"canvas_settings\": {\n    \"aspect_ratio\": \"3:2, 1728 × 1152 px\",\n    \"ambient_lighting\": \"Soft studio light from the upper left with a long warm shadow.\",\n    \"image_style\": \"Premium minimal e-commerce hero banner, photoreal product rendering, elegant serif headline, clean sans-serif details.\"\n  },\n  \"layers\": [\n    {\n      \"description\": \"Seamless studio backdrop, a soft gradient from warm beige at the left to cream at the right. No text.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.500, w: 1.000, h: 1.000\",\n      \"hierarchy_and_relation\": \"Base layer behind everything.\",\n      \"color_specs\": [\n        \"#E6D8C3\",\n        \"#F6EFE4\"\n      ]\n    },\n    {\n      \"description\": \"Over-ear wireless headphones floating at a three-quarter angle: brushed champagne-aluminium yokes, cream protein-leather ear cushions with visible stitching, a matte sand-coloured headband with a fine fabric weave. A long soft warm shadow falls below and to the right. No logos.\",\n      \"coordinates\": \"cx: 0.700, cy: 0.520, w: 0.500, h: 0.780\",\n      \"hierarchy_and_relation\": \"Product, the visual focus, on the right half.\",\n      \"color_specs\": [\n        \"#CDB892\",\n        \"#EFE6D6\",\n        \"#C9B79A\"\n      ]\n    },\n    {\n      \"description\": \"Headline \\\"Aura Max\\\" in a large elegant serif, dark espresso colour.\",\n      \"coordinates\": \"cx: 0.240, cy: 0.270, w: 0.360, h: 0.140\",\n      \"hierarchy_and_relation\": \"Top of the left text column.\",\n      \"color_specs\": [\n        \"#2B2622\"\n      ]\n    },\n    {\n      \"description\": \"Subline \\\"Silence, tuned to you.\\\" in a light serif italic.\",\n      \"coordinates\": \"cx: 0.230, cy: 0.390, w: 0.340, h: 0.060\",\n      \"hierarchy_and_relation\": \"Directly below the headline.\",\n      \"color_specs\": [\n        \"#5A4F45\"\n      ]\n    },\n    {\n      \"description\": \"Three small rounded spec badges in a row with thin outlines: \\\"Adaptive ANC\\\", \\\"40h battery\\\", \\\"Spatial audio\\\".\",\n      \"coordinates\": \"cx: 0.250, cy: 0.510, w: 0.400, h: 0.070\",\n      \"hierarchy_and_relation\": \"Below the subline.\",\n      \"color_specs\": [\n        \"#FFFFFF\",\n        \"#8C7B67\",\n        \"#2B2622\"\n      ]\n    },\n    {\n      \"description\": \"Price \\\"$349\\\" in a medium serif.\",\n      \"coordinates\": \"cx: 0.110, cy: 0.630, w: 0.140, h: 0.080\",\n      \"hierarchy_and_relation\": \"Below the badges, left aligned.\",\n      \"color_specs\": [\n        \"#2B2622\"\n      ]\n    },\n    {\n      \"description\": \"Rounded dark button with white sans-serif text \\\"Shop now\\\".\",\n      \"coordinates\": \"cx: 0.130, cy: 0.760, w: 0.180, h: 0.080\",\n      \"hierarchy_and_relation\": \"Below the price, left aligned.\",\n      \"color_specs\": [\n        \"#2B2622\",\n        \"#FFFFFF\"\n      ]\n    }\n  ]\n}"
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1728,
+   "height": 1152,
+   "batch_size": 1
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingFlux",
+  "inputs": {
+   "model": [
+    "attn",
+    0
+   ],
+   "max_shift": 1.15,
+   "base_shift": 0.5,
+   "width": 1728,
+   "height": 1152
+  }
+ },
+ "guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "conditioning": [
+    "enc",
+    0
+   ]
+  }
+ },
+ "sched": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 12,
+   "denoise": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1001
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "sched",
+    0
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/ecommerce-hero-ming"
+  }
+ }
+}

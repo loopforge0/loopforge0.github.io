@@ -6,6 +6,10 @@ Loop Forge is a hobby project testing open-weight AI models in ComfyUI, by someo
 
 ## Projects
 
+### [Ming-Image 0.2 Design vs Qwen Image 2.1](https://loopforge.cc/projects/ming-image-0-2-design/)
+
+Published 30 November 2026. 36 prompts. Ming-Image 0.2 Design is inclusionAI's new image model for design work like web pages, app screens and posters, and it edits images with the same checkpoint. It is MIT licensed. I ran it in ComfyUI on my RTX 3060 against Qwen-Image 2.1 on the same prompts and seed, through characters, landscapes, transparent images, edits, style changes and design. Each test has both images, the exact prompts, the time on my card, and the ComfyUI workflow behind every image with the inputs it loaded. Ming was faster: a median 24 s per text-to-image against 48 s for Qwen on the same prompts. Its design work from structured JSON prompts and its transparent images were the strongest parts. It struggled to keep several reference characters apart in one edit, and Qwen kept finer hair edges when removing backgrounds. Describing each person separately in the prompt fixed most of the mix-ups.
+
 ### [MOSS-Image add-ons, tested locally](https://loopforge.cc/projects/moss-image/)
 
 Published 4 November 2026. 47 prompts. MOSS-Image is OpenMOSS's open image model, released in October under Apache 2.0. Most of the interest is in its text: it spells long lines and follows a layout prompt that says where everything goes. I ran it in ComfyUI on my RTX 3060 with the official templates, then tried the add-ons people are downloading: layout boxes, chinoll's edit LoRA, two Anime2Real LoRAs, CharRef, depth control, three comic page LoRAs, two transparency LoRAs, the DMD 8-step LoRA, Spectrum, a hi-res LoHa and Scale ROPE and three smaller text encoders. Each test has the images, the exact prompt, the ComfyUI workflow that ran and the inputs it loaded. Where an add-on goes on top of the template, the same prompt and seed without it sits next to it. What I'd actually install: the smaller text encoder and the DMD LoRA for speed, chinoll's edit LoRA, and the depth control LoRA. The rest depends on what you make.

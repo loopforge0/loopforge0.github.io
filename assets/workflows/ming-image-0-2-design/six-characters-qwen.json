@@ -1,0 +1,178 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "cache": {
+  "class_type": "QwenImage21Cache",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "device": "auto",
+   "dtype": "default"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+  }
+ },
+ "encode": {
+  "class_type": "TextEncodeQwenImage21",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "prompt": "A photoreal group photograph of the six people from the six reference images, together on a city rooftop at golden hour, everyone looking at the camera and smiling. Keep every person's face, hair, skin, body and outfit exactly as in their own reference. Back row, left to right: the female orc with green skin and two ivory tusks, in her outfit from the reference; the male elf with bark-brown wood-grain skin and large amber eyes, in his outfit from the reference; the footballer with tousled dark-brown hair in the royal-blue number 10 jersey. Front row, left to right: the cosplayer with long pink-and-white twin tails in her white and gold costume; the woman with the neon-magenta bob, cyan underlayer and a thin chrome implant line along her jaw, in her cropped black techwear jacket; the boxer with a high ponytail in a red sports top with white hand wraps. Only the woman with the magenta bob has a face implant. Only the orc has tusks. Only the elf has wood-grain skin. Waist-up framing so all six fit, natural light, sharp focus on every face.",
+   "negative_prompt": "",
+   "resolution": 1024,
+   "vae": [
+    "vae",
+    0
+   ],
+   "images.image_1": [
+    "load1",
+    0
+   ],
+   "images.image_2": [
+    "load2",
+    0
+   ],
+   "images.image_3": [
+    "load3",
+    0
+   ],
+   "images.image_4": [
+    "load4",
+    0
+   ],
+   "images.image_5": [
+    "load5",
+    0
+   ],
+   "images.image_6": [
+    "load6",
+    0
+   ]
+  }
+ },
+ "load1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "cosplay_mei.png"
+  },
+  "is_changed": [
+   "9b7e7fdba7b5582104e83a505b90bd776c479636afa91b9e620de17b8744f00e"
+  ]
+ },
+ "load2": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "cyber_vix.png"
+  },
+  "is_changed": [
+   "f2b661eb737b35c9314ea16737789ab64d526a1ae4d4b5691d9cce8feae5230e"
+  ]
+ },
+ "load3": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "athlete_marco.png"
+  },
+  "is_changed": [
+   "788ba0f2bd44d3396697fbc20b834ea623323f99c020bf9fdab51401a13490c8"
+  ]
+ },
+ "load4": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "orc_vasha.png"
+  },
+  "is_changed": [
+   "96f12e9368adf8d75ff5a95e9de5caea1557cfd7a6cfc88347ac45bf1f50745c"
+  ]
+ },
+ "load5": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "athlete_kiara.png"
+  },
+  "is_changed": [
+   "4e98ae3d76a6eec614bf696ae5fa653683a2dd2e620ac9c1ee5626b14206cde8"
+  ]
+ },
+ "load6": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "elf_caelan.png"
+  },
+  "is_changed": [
+   "4c185403486ed787e8e464d3efb68a0b5c7da2a4aa6fb5005c5aa8860b6b9ba0"
+  ]
+ },
+ "sample": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "cache",
+    0
+   ],
+   "seed": 1001,
+   "steps": 25,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "encode",
+    0
+   ],
+   "negative": [
+    "encode",
+    1
+   ],
+   "latent_image": [
+    "encode",
+    2
+   ],
+   "denoise": 1.0
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/six-characters-qwen"
+  }
+ }
+}

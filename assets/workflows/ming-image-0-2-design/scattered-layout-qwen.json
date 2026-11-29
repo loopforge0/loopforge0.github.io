@@ -1,0 +1,104 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "cache": {
+  "class_type": "QwenImage21Cache",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "device": "auto",
+   "dtype": "default"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+  }
+ },
+ "encode": {
+  "class_type": "TextEncodeQwenImage21",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "prompt": "A plant-care app screen, 3:2 landscape, soft warm off-white background, rounded white cards with soft shadows, clean sans-serif, teal and leaf-green accents. Free-form scattered layout: the nine cards do NOT line up in rows or columns. Each card has its own size and its own offset, the gaps between cards are uneven, and no card overlaps another. Card 1, a small pill near the top-left corner: Small rounded pill with a leaf icon and the wordmark \"Sprout\". Card 2, a wide, short card along the top edge, starting about a third of the way across and ending a little past the middle: Wide short greeting card: large dark text \"Good morning, Sam\" and below it smaller grey text \"3 plants need you today\". Card 3, a tall, narrow card at the right edge, starting a little below the top and reaching to just under halfway down: Tall narrow card: a droplet icon, the title \"Water 3 plants\", grey line \"Due today\", and a teal button \"Start\" at the bottom. Card 4, a large card on the left, set in slightly from the edge, from about a quarter of the way down to two thirds down: Large plant card: a photo of a Monstera in a pot filling the top two thirds, below it the title \"Monstera\" and grey line \"Every 7 days\". Card 5, a square-ish card just right of centre, starting a little lower than the plant card and ending a little higher: Card with a large green progress ring, \"82%\" in its center and the word \"healthy\" under the number. Card 6, a list card in the bottom-left corner, closer to the left edge than the plant card above it: List card with two rows, each with a small round plant photo: \"Fiddle Leaf\" with grey \"Every 10 days\", and \"Pothos\" with grey \"Every 5 days\". Card 7, a card low in the middle, not touching the bottom edge, offset to the right of the list card: Settings card with two rows and teal toggles: \"Reminders\" (on) and \"Weekly report\" (on). Card 8, a small card on the right, a little more than halfway down, set in from the right edge: Small chip card with a cloud icon and the text \"Humidity 60%\". Card 9, a navigation card in the bottom-right corner, slightly wider than the humidity card above it: Navigation card with three stacked rows, each an icon and a label: \"Home\" (teal highlight), \"Plants\", \"Profile\". Render all text exactly as written. Do not invent any additional text, numbers, logos or labels anywhere.",
+   "negative_prompt": "",
+   "resolution": 1024
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1728,
+   "height": 1152,
+   "batch_size": 1
+  }
+ },
+ "sample": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "cache",
+    0
+   ],
+   "seed": 1001,
+   "steps": 25,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "encode",
+    0
+   ],
+   "negative": [
+    "encode",
+    1
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ],
+   "denoise": 1.0
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/scattered-layout-qwen"
+  }
+ }
+}

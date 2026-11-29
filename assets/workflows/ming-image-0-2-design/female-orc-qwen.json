@@ -1,0 +1,104 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "cache": {
+  "class_type": "QwenImage21Cache",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "device": "auto",
+   "dtype": "default"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+  }
+ },
+ "encode": {
+  "class_type": "TextEncodeQwenImage21",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "prompt": "A powerful, attractive young female orc, a truly non-human species: a heavy protruding brow ridge, a broad flat nose with wide nostrils, a strong underbite jaw with two thick ivory tusks rising from the lower jaw past her upper lip, small deep-set golden eyes with dark sclera, thick, coarse olive-green skin with darker mottling and a pebbled leathery texture on her shoulders, and long pointed ears notched by old scars. Long black hair shaved on one side and braided on the other. A proud, confident half-smile around the tusks. She wears a fitted dark-brown leather breastplate with bronze studs and a grey wolf-fur mantle.\n\nPhotoreal fantasy creature portrait, the non-human anatomy is real living tissue, seamless and organic: NOT a human in makeup, NOT cosplay, NOT prosthetics, NOT a costume. High-end film creature design and concept photography. Character reference sheet plate: the subject stands centered and faces the viewer straight on, framed from the top of the head to just below the waist, arms relaxed at the sides. Plain light-grey seamless background, no props, no text. Soft, even front lighting. Natural skin and surface detail, sharp focus on the eyes, 85mm lens at eye level, high detail.",
+   "negative_prompt": "",
+   "resolution": 1024
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1152,
+   "height": 1536,
+   "batch_size": 1
+  }
+ },
+ "sample": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "cache",
+    0
+   ],
+   "seed": 1001,
+   "steps": 25,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "encode",
+    0
+   ],
+   "negative": [
+    "encode",
+    1
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ],
+   "denoise": 1.0
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/female-orc-qwen"
+  }
+ }
+}

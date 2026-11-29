@@ -1,0 +1,104 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "cache": {
+  "class_type": "QwenImage21Cache",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "device": "auto",
+   "dtype": "default"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+  }
+ },
+ "encode": {
+  "class_type": "TextEncodeQwenImage21",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "prompt": "A dark-mode analytics dashboard, 3:2 landscape, charcoal background, violet and cyan accents, crisp sans-serif. Left sidebar: the wordmark 'Pulse' at the top, then five menu items in this order: 'Overview' (highlighted in violet), 'Revenue', 'Customers', 'Reports', 'Settings'. No other sidebar text. Top row, four KPI cards left to right. Card 1: label 'MRR', value '$48,210', green delta '+6.2%'. Card 2: label 'Active users', value '12,904', green delta '+3.1%'. Card 3: label 'Churn', value '1.8%', red delta '+0.2%'. Card 4: label 'NPS', value '62', green delta '+4'. Middle left: a line chart card titled 'Revenue, last 12 months' with one smooth violet line rising gently. Y-axis labels from bottom to top: '$0', '$20k', '$40k', '$60k'. X-axis labels, exactly twelve, left to right: 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'. No data-point labels. Middle right: a donut chart card titled 'Plan mix'; the donut has three segments (violet, cyan, grey) and an empty center with no text. Legend beside it, three lines: 'Starter 41%', 'Pro 38%', 'Team 21%'. Bottom: a table card titled 'Top accounts'. Header row: 'Company', 'Plan', 'Seats', 'MRR'. Row 1: 'Northwind' | 'Team' | '120' | '$4,800'. Row 2: 'Acme Co' | 'Pro' | '45' | '$1,350'. Row 3: 'Globex' | 'Team' | '88' | '$3,520'. Row 4: 'Initech' | 'Starter' | '12' | '$120'. Each value sits in its own column, aligned under its header. No avatars, no search bar, no user name, no page title. Render all text exactly as written. Do not invent any additional text, numbers, logos or labels anywhere.",
+   "negative_prompt": "",
+   "resolution": 1024
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1728,
+   "height": 1152,
+   "batch_size": 1
+  }
+ },
+ "sample": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "cache",
+    0
+   ],
+   "seed": 1001,
+   "steps": 25,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "encode",
+    0
+   ],
+   "negative": [
+    "encode",
+    1
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ],
+   "denoise": 1.0
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/dashboard-qwen"
+  }
+ }
+}

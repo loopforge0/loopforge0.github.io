@@ -1,0 +1,149 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "ming_image_0.2_design_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "attn": {
+  "class_type": "ModelAttentionBackend",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "attention": "comfy kitchen attention"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ming_image_vae_bf16.safetensors"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "{\n  \"canvas_settings\": {\n    \"aspect_ratio\": \"3:2, 1536 × 1024 px\",\n    \"ambient_lighting\": \"Flat screen UI, soft card shadows.\",\n    \"image_style\": \"Dark-mode SaaS analytics dashboard UI, flat vector, crisp sans-serif, violet #8B5CF6 and cyan #22D3EE accents.\"\n  },\n  \"layers\": [\n    {\n      \"description\": \"Charcoal app background filling the canvas. No text.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.500, w: 1.000, h: 1.000\",\n      \"hierarchy_and_relation\": \"Base layer behind everything.\",\n      \"color_specs\": [\n        \"#111318\"\n      ]\n    },\n    {\n      \"description\": \"Left sidebar panel: wordmark \\\"Pulse\\\" at the top; below it five menu items top to bottom: \\\"Overview\\\" (violet highlight pill), \\\"Revenue\\\", \\\"Customers\\\", \\\"Reports\\\", \\\"Settings\\\".\",\n      \"coordinates\": \"cx: 0.080, cy: 0.500, w: 0.160, h: 1.000\",\n      \"hierarchy_and_relation\": \"Full-height column at the left edge.\",\n      \"color_specs\": [\n        \"#181B22\",\n        \"#8B5CF6\",\n        \"#E5E7EB\"\n      ]\n    },\n    {\n      \"description\": \"KPI card 1: small grey label \\\"MRR\\\", large white value \\\"$48,210\\\", small green delta \\\"+6.2%\\\".\",\n      \"coordinates\": \"cx: 0.280, cy: 0.120, w: 0.170, h: 0.140\",\n      \"hierarchy_and_relation\": \"Top row, column 1 of 4.\",\n      \"color_specs\": [\n        \"#1C1F27\",\n        \"#FFFFFF\",\n        \"#22C55E\"\n      ]\n    },\n    {\n      \"description\": \"KPI card 2: small grey label \\\"Active users\\\", large white value \\\"12,904\\\", small green delta \\\"+3.1%\\\".\",\n      \"coordinates\": \"cx: 0.480, cy: 0.120, w: 0.170, h: 0.140\",\n      \"hierarchy_and_relation\": \"Top row, column 2 of 4.\",\n      \"color_specs\": [\n        \"#1C1F27\",\n        \"#FFFFFF\",\n        \"#22C55E\"\n      ]\n    },\n    {\n      \"description\": \"KPI card 3: small grey label \\\"Churn\\\", large red value \\\"1.8%\\\", small red delta \\\"+0.2%\\\".\",\n      \"coordinates\": \"cx: 0.680, cy: 0.120, w: 0.170, h: 0.140\",\n      \"hierarchy_and_relation\": \"Top row, column 3 of 4.\",\n      \"color_specs\": [\n        \"#1C1F27\",\n        \"#F87171\"\n      ]\n    },\n    {\n      \"description\": \"KPI card 4: small grey label \\\"NPS\\\", large white value \\\"62\\\", small green delta \\\"+4\\\".\",\n      \"coordinates\": \"cx: 0.880, cy: 0.120, w: 0.170, h: 0.140\",\n      \"hierarchy_and_relation\": \"Top row, column 4 of 4.\",\n      \"color_specs\": [\n        \"#1C1F27\",\n        \"#FFFFFF\",\n        \"#22C55E\"\n      ]\n    },\n    {\n      \"description\": \"Line chart card titled \\\"Revenue, last 12 months\\\": one smooth violet line rising gently over a faint violet gradient fill. Y-axis labels bottom to top \\\"$0\\\", \\\"$20k\\\", \\\"$40k\\\", \\\"$60k\\\". X-axis labels left to right exactly twelve: \\\"Jan\\\", \\\"Feb\\\", \\\"Mar\\\", \\\"Apr\\\", \\\"May\\\", \\\"Jun\\\", \\\"Jul\\\", \\\"Aug\\\", \\\"Sep\\\", \\\"Oct\\\", \\\"Nov\\\", \\\"Dec\\\". No data-point labels.\",\n      \"coordinates\": \"cx: 0.430, cy: 0.450, w: 0.470, h: 0.380\",\n      \"hierarchy_and_relation\": \"Middle row, left; below the KPI row.\",\n      \"color_specs\": [\n        \"#1C1F27\",\n        \"#8B5CF6\"\n      ]\n    },\n    {\n      \"description\": \"Donut chart card titled \\\"Plan mix\\\": a donut with violet, cyan and grey segments and an empty center with no text; legend to its right with three lines \\\"Starter 41%\\\", \\\"Pro 38%\\\", \\\"Team 21%\\\".\",\n      \"coordinates\": \"cx: 0.830, cy: 0.450, w: 0.290, h: 0.380\",\n      \"hierarchy_and_relation\": \"Middle row, right; same height as the line chart.\",\n      \"color_specs\": [\n        \"#1C1F27\",\n        \"#8B5CF6\",\n        \"#22D3EE\",\n        \"#6B7280\"\n      ]\n    },\n    {\n      \"description\": \"Table header: card title \\\"Top accounts\\\" and column headers \\\"Company\\\", \\\"Plan\\\", \\\"Seats\\\", \\\"MRR\\\" from left to right.\",\n      \"coordinates\": \"cx: 0.580, cy: 0.700, w: 0.800, h: 0.080\",\n      \"hierarchy_and_relation\": \"Top of the bottom card; columns at x = 0.25, 0.48, 0.68, 0.88.\",\n      \"color_specs\": [\n        \"#1C1F27\",\n        \"#9CA3AF\"\n      ]\n    },\n    {\n      \"description\": \"Table row 1: \\\"Northwind\\\" | \\\"Team\\\" | \\\"120\\\" | \\\"$4,800\\\", each value under its column header.\",\n      \"coordinates\": \"cx: 0.580, cy: 0.775, w: 0.800, h: 0.045\",\n      \"hierarchy_and_relation\": \"Body row 1 of 4, below the header.\",\n      \"color_specs\": [\n        \"#E5E7EB\"\n      ]\n    },\n    {\n      \"description\": \"Table row 2: \\\"Acme Co\\\" | \\\"Pro\\\" | \\\"45\\\" | \\\"$1,350\\\", each value under its column header.\",\n      \"coordinates\": \"cx: 0.580, cy: 0.825, w: 0.800, h: 0.045\",\n      \"hierarchy_and_relation\": \"Body row 2 of 4.\",\n      \"color_specs\": [\n        \"#E5E7EB\"\n      ]\n    },\n    {\n      \"description\": \"Table row 3: \\\"Globex\\\" | \\\"Team\\\" | \\\"88\\\" | \\\"$3,520\\\", each value under its column header.\",\n      \"coordinates\": \"cx: 0.580, cy: 0.875, w: 0.800, h: 0.045\",\n      \"hierarchy_and_relation\": \"Body row 3 of 4.\",\n      \"color_specs\": [\n        \"#E5E7EB\"\n      ]\n    },\n    {\n      \"description\": \"Table row 4: \\\"Initech\\\" | \\\"Starter\\\" | \\\"12\\\" | \\\"$120\\\", each value under its column header.\",\n      \"coordinates\": \"cx: 0.580, cy: 0.925, w: 0.800, h: 0.045\",\n      \"hierarchy_and_relation\": \"Body row 4 of 4.\",\n      \"color_specs\": [\n        \"#E5E7EB\"\n      ]\n    }\n  ]\n}"
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1728,
+   "height": 1152,
+   "batch_size": 1
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingFlux",
+  "inputs": {
+   "model": [
+    "attn",
+    0
+   ],
+   "max_shift": 1.15,
+   "base_shift": 0.5,
+   "width": 1728,
+   "height": 1152
+  }
+ },
+ "guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "conditioning": [
+    "enc",
+    0
+   ]
+  }
+ },
+ "sched": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 12,
+   "denoise": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1001
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "sched",
+    0
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/dashboard-ming"
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "ming_image_0.2_design_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "attn": {
+  "class_type": "ModelAttentionBackend",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "attention": "comfy kitchen attention"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ming_image_vae_bf16.safetensors"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "{\n  \"canvas_settings\": {\n    \"aspect_ratio\": \"1:1, 1408 × 1408 px\",\n    \"ambient_lighting\": \"Flat printed-paper look.\",\n    \"image_style\": \"Retro 1950s mid-century e-commerce homepage, full-page web layout, vintage printed-paper aesthetic: aged cream background with fine halftone grain, thin dark-green hairline rules between sections, hand-painted script paired with condensed serif capitals, crisp legible small text, no gradients, no neon, no modern flat-UI look.\"\n  },\n  \"layers\": [\n    {\n      \"description\": \"Aged cream paper background with fine halftone grain and slightly yellowed edges. No text.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.500, w: 1.000, h: 1.000\",\n      \"hierarchy_and_relation\": \"Base layer.\",\n      \"color_specs\": [\n        \"#F3E9D2\"\n      ]\n    },\n    {\n      \"description\": \"Full-width muted teal announcement bar with centred small uppercase serif text \\\"★ FREE SHIPPING ON ORDERS OVER $75 ★\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.025, w: 1.000, h: 0.040\",\n      \"hierarchy_and_relation\": \"Top edge.\",\n      \"color_specs\": [\n        \"#5E9C94\",\n        \"#FFFFFF\"\n      ]\n    },\n    {\n      \"description\": \"Header row. Left: menu in small dark-green uppercase condensed type \\\"NEW ARRIVALS  WOMEN  MEN  ACCESSORIES  SALE  ABOUT\\\". Centre: tiny line \\\"EST. ★ 2010\\\" above a large warm-red hand-painted script wordmark \\\"Timeless\\\", then \\\"VINTAGE\\\" in bold dark-green serif capitals and a small \\\"CLOTHING CO.\\\" line. Right: three small dark-green line icons labelled \\\"SEARCH\\\", \\\"ACCOUNT\\\", \\\"CART\\\", the cart icon in coral red. A hairline rule runs under it.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.105, w: 0.960, h: 0.110\",\n      \"hierarchy_and_relation\": \"Below the announcement bar.\",\n      \"color_specs\": [\n        \"#2F5D45\",\n        \"#C8432B\",\n        \"#E5735A\"\n      ]\n    },\n    {\n      \"description\": \"Hero panel: large rounded pale-mint rectangle with a thin dark-green border. Left side, stacked: small uppercase \\\"★ AUTHENTIC STYLES. TIMELESS YOU.\\\", the word \\\"Vintage\\\" in enormous warm-red hand-painted script, \\\"NEVER FADES\\\" in heavy dark-green serif capitals, two lines of grey-green body copy \\\"Handpicked vintage clothing from every era. Unique pieces with a story to tell.\\\", and a coral ribbon-shaped button \\\"SHOP NEW ARRIVALS →\\\". Right side: a 1950s woman in a pale yellow cardigan, plaid full skirt, sunglasses and polka-dot headscarf beside a pink 1950s sedan, and a small teal starburst badge \\\"SUSTAINABLE FASHION TIMELESS STYLE\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.315, w: 0.940, h: 0.290\",\n      \"hierarchy_and_relation\": \"Below the header, the largest section.\",\n      \"color_specs\": [\n        \"#CFE5D6\",\n        \"#C8432B\",\n        \"#2F5D45\",\n        \"#E5735A\"\n      ]\n    },\n    {\n      \"description\": \"Centred section heading \\\"★ SHOP BY CATEGORY ★\\\" in bold dark-green uppercase with small coral stars.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.495, w: 0.500, h: 0.040\",\n      \"hierarchy_and_relation\": \"Below the hero.\",\n      \"color_specs\": [\n        \"#2F5D45\",\n        \"#E5735A\"\n      ]\n    },\n    {\n      \"description\": \"One row of five circular product medallions, each a vintage photograph in a cream ring with a thin dark-green outline: a smiling woman in a pink dress, a man in a brown suit, a brown leather handbag, dark loafers, a blue denim jacket. Under each a coral ribbon banner: \\\"★ DRESSES ★\\\", \\\"★ MEN ★\\\", \\\"★ ACCESSORIES ★\\\", \\\"★ SHOES ★\\\", \\\"★ OUTERWEAR ★\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.610, w: 0.940, h: 0.170\",\n      \"hierarchy_and_relation\": \"Directly below the heading, five equal columns.\",\n      \"color_specs\": [\n        \"#F3E9D2\",\n        \"#2F5D45\",\n        \"#E5735A\"\n      ]\n    },\n    {\n      \"description\": \"Wide pale-mint panel with a thin border. Left: a woman in a green blouse playing a vinyl record on a suitcase record player. Right: a small vintage storefront with a striped awning and signs \\\"Timeless\\\" and \\\"VINTAGE FINDS\\\". Centre: \\\"More Than Clothes,\\\" in dark-green script, \\\"★ IT'S A LIFESTYLE ★\\\" in bold uppercase, three lines of body copy \\\"We believe in quality, individuality, and the charm of the past. Every piece is curated with care and meant to be loved for years to come.\\\", and a coral ribbon button \\\"READ OUR STORY →\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.800, w: 0.940, h: 0.170\",\n      \"hierarchy_and_relation\": \"Below the categories.\",\n      \"color_specs\": [\n        \"#CFE5D6\",\n        \"#2F5D45\",\n        \"#E5735A\"\n      ]\n    },\n    {\n      \"description\": \"Darker teal footer band: envelope icon with heading \\\"JOIN OUR MAILING LIST\\\" and \\\"Get updates on new arrivals and special offers!\\\", three small circular social icons, \\\"CUSTOMER CARE\\\" with \\\"Shipping\\\", \\\"Returns\\\", \\\"FAQ\\\", \\\"Contact Us\\\", and on the right \\\"© 2024 TIMELESS VINTAGE\\\" above \\\"All rights reserved.\\\"\",\n      \"coordinates\": \"cx: 0.500, cy: 0.950, w: 1.000, h: 0.090\",\n      \"hierarchy_and_relation\": \"Bottom edge.\",\n      \"color_specs\": [\n        \"#2F6B66\",\n        \"#F3E9D2\"\n      ]\n    }\n  ]\n}"
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1408,
+   "height": 1408,
+   "batch_size": 1
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingFlux",
+  "inputs": {
+   "model": [
+    "attn",
+    0
+   ],
+   "max_shift": 1.15,
+   "base_shift": 0.5,
+   "width": 1408,
+   "height": 1408
+  }
+ },
+ "guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "conditioning": [
+    "enc",
+    0
+   ]
+  }
+ },
+ "sched": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 12,
+   "denoise": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1001
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "sched",
+    0
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/web-page-ming"
+  }
+ }
+}

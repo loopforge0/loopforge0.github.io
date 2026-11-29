@@ -1,0 +1,149 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "ming_image_0.2_design_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "attn": {
+  "class_type": "ModelAttentionBackend",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "attention": "comfy kitchen attention"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ming_image_vae_bf16.safetensors"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "{\n  \"canvas_settings\": {\n    \"aspect_ratio\": \"1:1, 1024 × 1024 px\",\n    \"ambient_lighting\": \"Flat, even screen lighting with soft drop shadows under cards.\",\n    \"image_style\": \"Clean minimal SaaS landing page UI design, flat vector interface, modern sans-serif typography, generous whitespace.\"\n  },\n  \"layers\": [\n    {\n      \"description\": \"Plain white page background filling the whole canvas.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.500, w: 1.000, h: 1.000\",\n      \"hierarchy_and_relation\": \"Base layer behind every other element.\",\n      \"color_specs\": [\"#FFFFFF\"]\n    },\n    {\n      \"description\": \"Top navigation bar: the bold dark wordmark \\\"Flow\\\" at the far left, and three medium-grey text links \\\"Product\\\", \\\"Pricing\\\", \\\"Docs\\\" evenly spaced at the far right.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.060, w: 0.900, h: 0.060\",\n      \"hierarchy_and_relation\": \"Spans the top edge above the hero.\",\n      \"color_specs\": [\"#111827\", \"#6B7280\"]\n    },\n    {\n      \"description\": \"Centered hero headline in a large bold near-black sans-serif: \\\"Focus without the noise\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.250, w: 0.800, h: 0.090\",\n      \"hierarchy_and_relation\": \"Centered horizontally, first element of the hero.\",\n      \"color_specs\": [\"#111827\"]\n    },\n    {\n      \"description\": \"Centered grey subheading in a regular weight: \\\"One calm workspace to plan, focus, and finish.\\\"\",\n      \"coordinates\": \"cx: 0.500, cy: 0.335, w: 0.700, h: 0.040\",\n      \"hierarchy_and_relation\": \"Directly below the headline, centered.\",\n      \"color_specs\": [\"#6B7280\"]\n    },\n    {\n      \"description\": \"A single rounded purple call-to-action button with white text \\\"Start free\\\".\",\n      \"coordinates\": \"cx: 0.500, cy: 0.420, w: 0.200, h: 0.065\",\n      \"hierarchy_and_relation\": \"Centered below the subheading.\",\n      \"color_specs\": [\"#7C3AED\", \"#FFFFFF\"]\n    },\n    {\n      \"description\": \"Feature card, left column: white card with soft rounded corners and a soft shadow, a small purple calendar icon at top-left, title \\\"Plan your day\\\" in bold, body text \\\"Turn scattered tasks into a clear, realistic plan.\\\" in grey.\",\n      \"coordinates\": \"cx: 0.200, cy: 0.700, w: 0.280, h: 0.300\",\n      \"hierarchy_and_relation\": \"Row of three cards below the hero; column 1.\",\n      \"color_specs\": [\"#FFFFFF\", \"#7C3AED\", \"#111827\", \"#6B7280\"]\n    },\n    {\n      \"description\": \"Feature card, middle column: white card with soft rounded corners and a soft shadow, a small purple timer icon at top-left, title \\\"Focus sessions\\\" in bold, body text \\\"Start a distraction-free session and stay in flow.\\\" in grey.\",\n      \"coordinates\": \"cx: 0.500, cy: 0.700, w: 0.280, h: 0.300\",\n      \"hierarchy_and_relation\": \"Row of three cards below the hero; column 2.\",\n      \"color_specs\": [\"#FFFFFF\", \"#7C3AED\", \"#111827\", \"#6B7280\"]\n    },\n    {\n      \"description\": \"Feature card, right column: white card with soft rounded corners and a soft shadow, a small purple chart icon at top-left, title \\\"See progress\\\" in bold, body text \\\"Know what moved, what slipped, and what comes next.\\\" in grey.\",\n      \"coordinates\": \"cx: 0.800, cy: 0.700, w: 0.280, h: 0.300\",\n      \"hierarchy_and_relation\": \"Row of three cards below the hero; column 3.\",\n      \"color_specs\": [\"#FFFFFF\", \"#7C3AED\", \"#111827\", \"#6B7280\"]\n    }\n  ]\n}\n"
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1408,
+   "height": 1408,
+   "batch_size": 1
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingFlux",
+  "inputs": {
+   "model": [
+    "attn",
+    0
+   ],
+   "max_shift": 1.15,
+   "base_shift": 0.5,
+   "width": 1408,
+   "height": 1408
+  }
+ },
+ "guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "conditioning": [
+    "enc",
+    0
+   ]
+  }
+ },
+ "sched": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 12,
+   "denoise": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1001
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "sched",
+    0
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "ming-image-0-2-design/landing-page-ming"
+  }
+ }
+}
