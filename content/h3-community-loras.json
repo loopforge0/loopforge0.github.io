@@ -12,7 +12,7 @@
  ],
  "summary": [
   "MiniMax H3 now has a good number of community LoRAs, from camera moves and video edits to looks and upscaling. I tested 17 of them in ComfyUI and compared every one with a version made by base H3 without it, from the same inputs and seed.",
-  "Each test has a frame from every clip, the exact prompts, the inputs and a ComfyUI workflow for every run, 61 runs across 28 tests. Seven LoRAs made a big difference, six a small one, two made none, Person Remover did worse than base H3 and the 2K regenerate was mixed."
+  "Each test has a frame from every clip, the exact prompts, the inputs and a ComfyUI workflow for every run, 61 runs across 28 tests. Every test is labelled Works, Limited or Neutral: 11 Works, 9 Limited, 8 Neutral. Person Remover did worse than base H3, so it is Neutral."
  ],
  "facts": [
   [
@@ -914,7 +914,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Big improvement",
+    "label": "Works",
     "text": "Without the LoRA and with only the first frame, she moves a little but the camera does not orbit. Adding the same image as the last frame froze it completely. With the LoRA I got a clean frozen orbit."
    },
    "notes": [
@@ -1075,7 +1075,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Big improvement",
+    "label": "Works",
     "text": "This time base H3 got a prompt written for it, asking for a frozen moment and an orbit around the character. With the first frame only it orbited, but the character did not stay frozen. With the last frame added it rotated the character instead of the scene. The LoRA clip stayed frozen and closed the loop, so the orbit repeats seamlessly."
    },
    "notes": [
@@ -1398,7 +1398,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Big improvement",
+    "label": "Neutral",
     "text": "With a linocut-style picture and a new clip, base H3 with the same turbo LoRA and a detailed prompt barely changed the footage. Other prompts I tried changed more, but none came as close as the LoRA. The LoRA result is not perfect either, so I think it depends on the style picture."
    },
    "notes": [
@@ -1574,7 +1574,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Big improvement",
+    "label": "Works",
     "text": "Base H3 ignored the style and made a plain photoreal clip. The LoRA made a flat pop-art illustration with the outlines and halftone dots of the input picture."
    },
    "notes": [
@@ -1719,7 +1719,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Small improvement",
+    "label": "Limited",
     "text": "Base H3 picked up a faint painted look in the background, but the clip still reads as photoreal. The LoRA took more of the style and gave a better result, though the woman got less of it than the background."
    },
    "notes": [
@@ -1862,7 +1862,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Big improvement",
+    "label": "Works",
     "text": "With the LoRA I liked the subtle emotion in her face, the background and the overall grade."
    },
    "notes": [
@@ -2004,7 +2004,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Big improvement",
+    "label": "Works",
     "text": "The difference is smaller in this one, but the grade is visibly more cinematic with the LoRA."
    },
    "notes": [
@@ -2157,7 +2157,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Big improvement",
+    "label": "Works",
     "text": "I described the clay morph to base H3 in detail and pinned the same first frame for both runs. The LoRA did a much better morph."
    },
    "notes": [
@@ -2306,7 +2306,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Big improvement",
+    "label": "Works",
     "text": "Base H3 did not really morph: it turned him to clay and then into the palm. The LoRA was closer to a real morph, from a much simpler prompt."
    },
    "notes": [
@@ -2446,7 +2446,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "No difference",
+    "label": "Neutral",
     "text": "The same image and prompt with the LoRA at 1.0 and at 0. I could not see a meaningful difference."
    },
    "notes": [
@@ -2611,7 +2611,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "No difference",
+    "label": "Neutral",
     "text": "I also ran my best base H3 prompt, with the same turbo LoRA as the Live Wallpaper workflow. I could not find much difference between the three. I was hoping for a seamless loop or a more static result."
    },
    "notes": [
@@ -2762,7 +2762,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Small improvement",
+    "label": "Limited",
     "text": "The same character, location, prompt and seed with the LoRA at 1.0 and at 0. I rated the LoRA a small improvement overall."
    },
    "notes": [
@@ -2902,7 +2902,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Small improvement",
+    "label": "Limited",
     "text": "The LoRA frames a little closer, and the expressions and speech change slightly. Beyond that it is hard to tell them apart."
    },
    "notes": [
@@ -3049,7 +3049,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Big improvement",
+    "label": "Works",
     "text": "The fight looks much better with the LoRA."
    },
    "notes": [
@@ -3192,7 +3192,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Small improvement",
+    "label": "Limited",
     "text": "This one is close enough that I cannot say the LoRA helps."
    },
    "notes": [
@@ -3326,7 +3326,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Big improvement",
+    "label": "Works",
     "text": "The face is more animated with the LoRA, and the audio sounds better to me. It frames the shot a little closer, and the gesture I asked for is there, just quick. Overall the LoRA version feels more natural and human."
    },
    "notes": [
@@ -3467,7 +3467,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "No difference",
+    "label": "Neutral",
     "text": "The same start frame, prompt and seed with the LoRA at 0.6 and at 0. I could not see much difference."
    },
    "notes": [
@@ -3637,7 +3637,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "No difference",
+    "label": "Neutral",
     "text": "The first prompt packs too much action into five seconds, and the second is a simple sprint. I cannot see much difference, and with the over-packed prompt the run without the LoRA did better."
    },
    "notes": [
@@ -3772,7 +3772,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Big improvement",
+    "label": "Works",
     "text": "A tight close-up under hard light, at strength 0 and then 1.5. There is a definite change: the LoRA reduces the oily skin and pushes it toward a more realistic look."
    },
    "notes": [
@@ -3935,7 +3935,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Small improvement",
+    "label": "Limited",
     "text": "Both kept the kick motion and put the new character in the new setting about equally well, and I cannot say one is better. The Motion Transfer workflow uses a turbo LoRA, so I used the same one for the base H3 run. The LoRA run was still 1.7 times faster."
    },
    "notes": [
@@ -4115,7 +4115,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Small improvement",
+    "label": "Limited",
     "text": "Both swapped the new character in just as cleanly. The LoRA's own turbo only works with the first and last frame model, so the base H3 run used the Ref2VA turbo LoRA instead. The two took about the same time."
    },
    "notes": [
@@ -4327,7 +4327,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "No difference",
+    "label": "Neutral",
     "text": "In two edited frames I removed her tattoos and changed her clothes and her hair. I could not see much difference between base H3 and the LoRA."
    },
    "notes": [
@@ -4520,7 +4520,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Small improvement",
+    "label": "Limited",
     "text": "The goal was to change both runners, keep the motion and turn day into night. Viggle has an edit LoRA and a swap LoRA, so I ran both. Base H3 and the two LoRAs all came out at very similar quality. The base H3 run had no turbo or speed LoRA, so it took much longer; I expect base H3 with a speed LoRA would get close."
    },
    "notes": [
@@ -4707,7 +4707,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Small improvement",
+    "label": "Limited",
     "text": "I only changed her outfit to a red dress and kept everything else. The two results look the same. Ripple uses the Pika H3 Flex speed LoRA at 6 steps, so base H3 got a speed LoRA as well."
    },
    "notes": [
@@ -4902,7 +4902,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Worse than base H3",
+    "label": "Neutral",
     "text": "Base H3 with a native prompt removed the man cleanly enough. The LoRA left artifacts behind."
    },
    "notes": [
@@ -5095,7 +5095,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Worse than base H3",
+    "label": "Neutral",
     "text": "Same result on a second clip. I spent about half a day trying different combinations and still could not get a clean removal from the LoRA. That is a shame, because it is much faster than a native prompt in H3."
    },
    "notes": [
@@ -5277,7 +5277,7 @@
    ],
    "verdict": {
     "winner": null,
-    "label": "Mixed",
+    "label": "Limited",
     "text": "It is a real upscale to 2560×1440, but at these settings it redraws the faces, so the person can end up looking different. If the face has to stay exactly the same, keep that in mind."
    },
    "notes": [

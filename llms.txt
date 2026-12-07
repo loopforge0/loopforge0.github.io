@@ -8,7 +8,7 @@ Loop Forge is a hobby project testing open-weight AI models in ComfyUI, by someo
 
 ### [MiniMax H3 community LoRAs, 17 tested](https://loopforge.cc/projects/h3-community-loras/)
 
-Published 10 December 2026. 28 prompts. MiniMax H3 now has a good number of community LoRAs, from camera moves and video edits to looks and upscaling. I tested 17 of them in ComfyUI and compared every one with a version made by base H3 without it, from the same inputs and seed. Each test has a frame from every clip, the exact prompts, the inputs and a ComfyUI workflow for every run, 61 runs across 28 tests. Seven LoRAs made a big difference, six a small one, two made none, Person Remover did worse than base H3 and the 2K regenerate was mixed.
+Published 10 December 2026. 28 prompts. MiniMax H3 now has a good number of community LoRAs, from camera moves and video edits to looks and upscaling. I tested 17 of them in ComfyUI and compared every one with a version made by base H3 without it, from the same inputs and seed. Each test has a frame from every clip, the exact prompts, the inputs and a ComfyUI workflow for every run, 61 runs across 28 tests. Every test is labelled Works, Limited or Neutral: 11 Works, 9 Limited, 8 Neutral. Person Remover did worse than base H3, so it is Neutral.
 
 ### [Ming-Image 0.2 Design vs Qwen Image 2.1](https://loopforge.cc/projects/ming-image-0-2-design/)
 
