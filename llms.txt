@@ -6,6 +6,10 @@ Loop Forge is a hobby project testing open-weight AI models in ComfyUI, by someo
 
 ## Projects
 
+### [MiniMax H3 community LoRAs, 17 tested](https://loopforge.cc/projects/h3-community-loras/)
+
+Published 10 December 2026. 28 prompts. MiniMax H3 now has a good number of community LoRAs, from camera moves and video edits to looks and upscaling. I tested 17 of them in ComfyUI and compared every one with a version made by base H3 without it, from the same inputs and seed. Each test has a frame from every clip, the exact prompts, the inputs and a ComfyUI workflow for every run, 61 runs across 28 tests. Seven LoRAs made a big difference, six a small one, two made none, Person Remover did worse than base H3 and the 2K regenerate was mixed.
+
 ### [Ming-Image 0.2 Design vs Qwen Image 2.1](https://loopforge.cc/projects/ming-image-0-2-design/)
 
 Published 30 November 2026. 36 prompts. Ming-Image 0.2 Design is inclusionAI's new image model for design work like web pages, app screens and posters, and it edits images with the same checkpoint. It is MIT licensed. I ran it in ComfyUI on my RTX 3060 against Qwen-Image 2.1 on the same prompts and seed, through characters, landscapes, transparent images, edits, style changes and design. Each test has both images, the exact prompts, the time on my card, and the ComfyUI workflow behind every image with the inputs it loaded. Ming was faster: a median 24 s per text-to-image against 48 s for Qwen on the same prompts. Its design work from structured JSON prompts and its transparent images were the strongest parts. It struggled to keep several reference characters apart in one edit, and Qwen kept finer hair edges when removing backgrounds. Describing each person separately in the prompt fixed most of the mix-ups.
